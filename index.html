@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>14 февраля 💖</title>
+
+    <style>
+        :root {
+            --bg1: #ffe6f1;
+            --bg2: #fff6fb;
+            --accent: #ff4d8d;
+            --accent2: #ff7aa8;
+            --text: #3b2a35;
+            --card: #ffffffcc;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(1200px 600px at 20% 10%, #ffd1e6 0%, transparent 60%),
+                radial-gradient(900px 500px at 80% 20%, #ffe0f0 0%, transparent 55%),
+                linear-gradient(135deg, var(--bg1), var(--bg2));
+            overflow: hidden;
+        }
+
+        /* Фоновые сердечки */
+        .hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: .35;
+        }
+
+        .heart {
+            position: absolute;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(110vh);
+            }
+
+            to {
+                transform: translateY(-20vh);
+            }
+        }
+
+        .card {
+            width: min(700px, 92vw);
+            padding: 28px 22px;
+            border-radius: 24px;
+            background: var(--card);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, .7);
+            box-shadow: 0 18px 50px rgba(255, 77, 141, .22);
+            text-align: center;
+        }
+
+        .title {
+            margin: 0 0 15px 0;
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .question {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        #yesBtn {
+            font-size: 6px;
+            padding: 2px 4px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 77, 141, .35);
+            background: #fff;
+            color: var(--accent);
+            cursor: pointer;
+        }
+
+        #noBtn {
+            font-size: 22px;
+            padding: 16px 34px;
+            border-radius: 16px;
+            border: none;
+            color: white;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            cursor: pointer;
+            position: fixed;
+            left: 60vw;
+            top: 60vh;
+            transition: left .12s ease, top .12s ease;
+            z-index: 10;
+        }
+
+        #result {
+            margin-top: 25px;
+            font-size: 20px;
+            font-weight: 800;
+            color: #8b1d4f;
+            min-height: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hearts" id="hearts"></div>
+
+    <div class="card">
+        <h1 class="title">С Днём святого Валентина 💝</h1>
+        <div class="question">Питик, ты меня любишь?</div>
+        <button id="yesBtn">да</button>
+        <div id="result"></div>
+    </div>
+
+    <button id="noBtn">нет</button>
+
+    <script>
+        const noBtn = document.getElementById("noBtn");
+        const yesBtn = document.getElementById("yesBtn");
+        const result = document.getElementById("result");
+
+        function moveNoButton() {
+            const padding = 10;
+
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        }
+
+        // ПК
+        noBtn.addEventListener("mouseenter", moveNoButton);
+
+        // Телефон
+        noBtn.addEventListener("touchstart", function (e) {
+            e.preventDefault();
+            moveNoButton();
+        }, { passive: false });
+
+        noBtn.addEventListener("pointerdown", function (e) {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        yesBtn.addEventListener("click", () => {
+            result.innerHTML = "Я так и знал, я тебя тоже люблю. С праздником!!! 💖";
+        });
+
+        // фоновые сердечки
+        const heartsWrap = document.getElementById("hearts");
+        const hearts = ["💗", "💖", "💘", "💝", "💞", "💕"];
+
+        for (let i = 0; i < 20; i++) {
+            const el = document.createElement("div");
+            el.className = "heart";
+            el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            el.style.left = Math.random() * 100 + "vw";
+            el.style.animationDuration = (6 + Math.random() * 8) + "s";
+            el.style.fontSize = (16 + Math.random() * 20) + "px";
+            heartsWrap.appendChild(el);
+        }
+
+        window.addEventListener("load", moveNoButton);
+        window.addEventListener("resize", moveNoButton);
+    </script>
+
+</body>
+
+</html>
